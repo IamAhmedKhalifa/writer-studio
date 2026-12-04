@@ -184,8 +184,28 @@
         "category": "Writing"
       },
       {
+        "command": "writersStudio.copyAsMarkdown",
+        "title": "Copy as Markdown",
+        "category": "Writing"
+      },
+      {
+        "command": "writersStudio.saveCopy",
+        "title": "Save a copy as…",
+        "category": "Writing"
+      },
+      {
         "command": "writersStudio.exportAsWebPage",
         "title": "Save as a web page",
+        "category": "Writing"
+      },
+      {
+        "command": "writersStudio.exportAsPlainText",
+        "title": "Save as plain text",
+        "category": "Writing"
+      },
+      {
+        "command": "writersStudio.exportAsMarkdown",
+        "title": "Save a copy as Markdown",
         "category": "Writing"
       },
       {
@@ -296,6 +316,11 @@
           "group": "1_edit@2"
         },
         {
+          "command": "writersStudio.saveCopy",
+          "when": "view == writersStudio.library && viewItem == writersStudio.document",
+          "group": "1_share@1"
+        },
+        {
           "command": "writersStudio.trashDocument",
           "when": "view == writersStudio.library && viewItem == writersStudio.document",
           "group": "2_delete@1"
@@ -358,6 +383,16 @@
           "command": "writersStudio.copyAsPlainText",
           "when": "writersStudio.inWritingContext && editorLangId == markdown",
           "group": "navigation@0.5"
+        },
+        {
+          "command": "writersStudio.copyAsMarkdown",
+          "when": "writersStudio.inWritingContext && editorLangId == markdown",
+          "group": "navigation@0.6"
+        },
+        {
+          "command": "writersStudio.saveCopy",
+          "when": "writersStudio.inWritingContext && editorLangId == markdown",
+          "group": "navigation@0.7"
         }
       ],
       "commandPalette": [
@@ -450,7 +485,23 @@
           "when": "editorLangId == markdown"
         },
         {
+          "command": "writersStudio.copyAsMarkdown",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "writersStudio.saveCopy",
+          "when": "editorLangId == markdown"
+        },
+        {
           "command": "writersStudio.exportAsWebPage",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "writersStudio.exportAsPlainText",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "writersStudio.exportAsMarkdown",
           "when": "editorLangId == markdown"
         },
         {

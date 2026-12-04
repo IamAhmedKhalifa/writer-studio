@@ -93,6 +93,19 @@ a documentation problem. Confusion is a bug.
 - [ ] **Save as a web page** produces one file that opens in a browser with
       styling intact, with no internet connection, and prints on one sensible
       page.
+- [ ] **Save a copy as…** appears when right-clicking in the page and on a piece
+      in the list, and puts the format used last time at the top.
+- [ ] Saving as plain text and opening the file in Notepad on Windows shows
+      curly quotes and accents correctly, with no stray `*` or `#`.
+- [ ] Saving a Markdown copy of a piece with a settings block asks whether to
+      keep it, and the answer is respected.
+- [ ] Saving a Markdown copy of a piece with a picture beside it creates a
+      pictures folder next to the copy; move both somewhere else and the picture
+      still shows in a preview.
+- [ ] Trying to save a Markdown copy over the piece itself is refused in plain
+      words, and the piece is unchanged.
+- [ ] **Copy as Markdown** pastes into GitHub or Notion without the settings
+      block.
 - [ ] **Show what this will look like** opens a readable preview in the same
       typeface as the editor.
 

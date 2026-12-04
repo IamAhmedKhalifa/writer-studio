@@ -53,7 +53,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<Intern
 	activeFocusMode = focus
 	const toolbar = new Toolbar()
 	const dictionary = new Dictionary()
-	const handoff = new Handoff(context.extensionUri)
+	const handoff = new Handoff(context.extensionUri, context.globalState)
 
 	context.subscriptions.push(library, tree, focus, statusBar, formattingButton, new PieceAutoSave(library))
 
@@ -129,7 +129,11 @@ export async function activate(context: vscode.ExtensionContext): Promise<Intern
 	// ---- Handing work over -------------------------------------------------
 	register("writersStudio.copyAsHtml", () => handoff.copyForWebsite())
 	register("writersStudio.copyAsPlainText", () => handoff.copyAsPlainText())
-	register("writersStudio.exportAsWebPage", () => handoff.exportAsWebPage())
+	register("writersStudio.copyAsMarkdown", () => handoff.copyAsMarkdown())
+	register("writersStudio.saveCopy", (target) => handoff.saveCopy(target))
+	register("writersStudio.exportAsWebPage", (target) => handoff.exportAsWebPage(target))
+	register("writersStudio.exportAsPlainText", (target) => handoff.exportAsPlainText(target))
+	register("writersStudio.exportAsMarkdown", (target) => handoff.exportAsMarkdown(target))
 	register("writersStudio.showPreview", () => handoff.showPreview())
 
 	// ---- Context ----------------------------------------------------------

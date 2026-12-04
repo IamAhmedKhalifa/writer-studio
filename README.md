@@ -72,8 +72,21 @@ British or American: you are asked once, when you set up the writing look, and
 
 **Getting your work out.** Right-click and choose **Copy for pasting into a
 website**, then paste into WordPress, Ghost, Substack, Medium, or a word
-processor. **Save as a web page** writes a single, self-contained file you can
-send to anyone; it prints properly too.
+processor. **Copy as Markdown** is there too, for GitHub, Notion, or any site
+with a Markdown mode.
+
+**Save a copy as…**, on the right-click menu in the page and in the list of
+your writing, saves the piece in the form you need, with the one you used last
+at the top:
+
+- **Web page**: a single, self-contained file you can send to anyone; it prints
+  properly too.
+- **Plain text**: just the words, for submission forms, emails, and anywhere
+  that takes no formatting.
+- **Markdown**: a clean copy for Ghost, Hugo, Jekyll, GitHub, or a colleague.
+  You choose whether to keep the settings at the top, and pictures kept next to
+  the piece are copied into a folder beside the saved file, so the copy works
+  on its own. Your original is never changed.
 
 **Templates.** A blog post, an essay, and a newsletter to start from, in a
 Templates folder you can add your own to.
@@ -129,8 +142,8 @@ if you also use VS Code for code, your other projects are untouched.
 - **Selections with two separate italic phrases.** Pressing Cmd+I on a passage
   like `*one* and *two*` adds emphasis rather than removing it, because there is
   no safe way to tell which markers to strip. Press it on one phrase at a time.
-- **One piece at a time.** Multi-chapter projects, a table of contents across
-  files, and export to Word or PDF are planned, not present.
+- **One piece at a time.** Saving as Word or PDF is planned next. Grouping
+  pieces into a series is planned too, once writers say they want it.
 
 ## Companion extensions
 
