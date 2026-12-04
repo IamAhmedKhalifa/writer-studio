@@ -157,6 +157,40 @@ export const strings = {
 		exportFailed: "That could not be saved. Please try a different place.",
 		saveLabel: "Save the web page",
 		saveTitle: "Save this piece as a web page",
+		copiedMarkdown: "Copied as Markdown, ready to paste into GitHub, Notion, or any site with a Markdown mode.",
+
+		saveCopyTitle: "Save a copy as\u2026",
+		usedLastTime: "Used last time",
+		formatWebPage: "Web page",
+		formatWebPageDetail: "One file that opens in any browser, to send to anyone or print.",
+		formatPlainText: "Plain text",
+		formatPlainTextDetail: "Just the words, for forms, emails, and anywhere that takes no formatting.",
+		formatMarkdown: "Markdown",
+		formatMarkdownDetail: "A clean copy for Ghost, Hugo, GitHub, or anywhere that reads Markdown.",
+
+		plainSaveLabel: "Save the text",
+		plainSaveTitle: "Save this piece as plain text",
+		plainFileFilter: "Plain text",
+		markdownSaveLabel: "Save the copy",
+		markdownSaveTitle: "Save a copy of this piece as Markdown",
+		markdownFileFilter: "Markdown",
+
+		settingsPickTitle: "This piece starts with a block of settings. Keep it in the copy?",
+		keepSettings: "Keep the settings",
+		keepSettingsDetail: "Ghost, Hugo, Jekyll, and similar tools read them for the title, date, and tags.",
+		leaveOutSettings: "Leave the settings out",
+		leaveOutSettingsDetail: "For anywhere that would show them as text.",
+
+		sameAsOriginal: "That would replace the piece itself. Please choose a different name or place for the copy.",
+		savedWithPictures: (name: string, count: number, folder: string) =>
+			count === 1
+				? `Saved as ${name}, with its picture in the \u201c${folder}\u201d folder beside it.`
+				: `Saved as ${name}, with its ${count} pictures in the \u201c${folder}\u201d folder beside it.`,
+		picturesNotCopied: (count: number) =>
+			count === 1
+				? "One picture could not be found next to the piece, so its link was left as it was."
+				: `${count} pictures could not be found next to the piece, so their links were left as they were.`,
+		picturesStayOnline: (places: string) => `Pictures kept on ${places} stay linked from there.`,
 		nothingOpen: "Open a piece of writing first.",
 		notWriting: "This only works on a piece of writing.",
 		notInLibrary: "This only works on pieces kept in your writing.",

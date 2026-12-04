@@ -6,6 +6,29 @@ expect after an update.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Save a copy as…** on the right-click menu, in the page and in the list of
+  your writing. It offers a web page, plain text, or Markdown, with the one you
+  used last at the top.
+- **Plain text** saves just the words, with the title at the top. On Windows the
+  file is marked so Notepad shows curly quotes and accented letters correctly.
+- **Markdown** saves a clean copy for somewhere else. You choose whether to keep
+  the settings at the top. Pictures kept next to the piece are copied into a
+  folder beside the saved file and their links updated; pictures on websites
+  stay linked, and the message says which pictures could not be copied. The copy
+  is offered on your Desktop so it never turns up in your list as a second piece.
+- **Copy as Markdown** on the right-click menu, for pasting into GitHub, Notion,
+  or any site with a Markdown mode.
+
+### Security
+
+- A Markdown copy only brings along pictures that are ordinary files inside the
+  piece's own folder. A link that points elsewhere on your computer, directly or
+  through a shortcut, keeps its link and nothing is copied.
+
 ## [0.1.0]
 
 The first release. Writer's Studio turns VS Code into a quiet place to write,
