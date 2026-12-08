@@ -198,18 +198,26 @@ export class DocumentCommands {
 		await vscode.commands.executeCommand("revealFileInOS", target)
 	}
 
-	async openLibrary(): Promise<void> {
+	/**
+	 * @param quiet Opened from a shortcut outside VS Code: if the writing is
+	 *   already open, just show it, without a message saying so.
+	 */
+	async openLibrary(quiet = false): Promise<void> {
 		if (!(await this.ensureLibrary())) {
 			return
 		}
 		if (this.library.isLibraryOpen()) {
-			void vscode.window.showInformationMessage(strings.setup.alreadySetUp)
+			if (!quiet) {
+				void vscode.window.showInformationMessage(strings.setup.alreadySetUp)
+			}
 			await vscode.commands.executeCommand("writersStudio.library.focus")
 			return
 		}
-		// Replacing the window is what the writer asked for by choosing this
-		// command, so it does not ask again.
-		await this.library.openLibrary(false)
+		// An empty window is reused. A window with something else in it, such
+		// as a code project, is left alone and the writing opens beside it:
+		// the "My writing" button sits on every window, and one click on it
+		// must never close somebody's other work.
+		await this.library.openLibrary(this.library.hasDifferentFolderOpen())
 	}
 
 	// ---- Helpers -----------------------------------------------------------

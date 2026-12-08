@@ -1,3 +1,6 @@
+import * as fs from "fs/promises"
+import * as os from "os"
+import * as path from "path"
 import * as vscode from "vscode"
 import { FocusMode } from "./focus/focusMode"
 import { PieceAutoSave } from "./library/autoSave"
@@ -11,6 +14,8 @@ import { WritingStatusBar } from "./stats/statusBar"
 import { Dictionary } from "./spelling/dictionary"
 import { SpellingPreference } from "./spelling/spellingPreference"
 import { FormattingButton } from "./ui/formattingButton"
+import { OpenWritingButton } from "./ui/openWritingButton"
+import { openWritingLink, shortcutFile } from "./library/shortcut"
 import { strings } from "./ui/strings"
 import { Toolbar } from "./ui/toolbar"
 
@@ -48,6 +53,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<Intern
 	const focus = new FocusMode(context)
 	const statusBar = new WritingStatusBar()
 	const formattingButton = new FormattingButton()
+	const openWritingButton = new OpenWritingButton()
 
 	// Module-level so `deactivate` can await the settings restore.
 	activeFocusMode = focus
@@ -55,7 +61,15 @@ export async function activate(context: vscode.ExtensionContext): Promise<Intern
 	const dictionary = new Dictionary()
 	const handoff = new Handoff(context.extensionUri, context.globalState)
 
-	context.subscriptions.push(library, tree, focus, statusBar, formattingButton, new PieceAutoSave(library))
+	context.subscriptions.push(
+		library,
+		tree,
+		focus,
+		statusBar,
+		formattingButton,
+		openWritingButton,
+		new PieceAutoSave(library),
+	)
 
 	context.subscriptions.push(
 		vscode.window.createTreeView("writersStudio.library", {
@@ -99,6 +113,19 @@ export async function activate(context: vscode.ExtensionContext): Promise<Intern
 
 	// ---- The library -------------------------------------------------------
 	register("writersStudio.openLibrary", () => documents.openLibrary())
+	register("writersStudio.createShortcut", () => createShortcut(context))
+
+	// A shortcut on the Desktop or in the Dock opens this address, and VS Code
+	// hands it here: the writing opens with nothing else to remember.
+	context.subscriptions.push(
+		vscode.window.registerUriHandler({
+			handleUri: async (uri) => {
+				if (uri.path === "/open" || uri.path === "/" || uri.path === "") {
+					await documents.openLibrary(true)
+				}
+			},
+		}),
+	)
 	register("writersStudio.newDraft", () => documents.newDraft())
 	register("writersStudio.newDraftFromTemplate", () => documents.newDraftFromTemplate())
 	register("writersStudio.refreshLibrary", () => tree.refresh())
@@ -147,9 +174,15 @@ export async function activate(context: vscode.ExtensionContext): Promise<Intern
 	 * workbench, and each status bar update is another.
 	 */
 	let lastInWriting: boolean | undefined
+	let lastButtonState: string | undefined
 
 	const updateContext = async (): Promise<void> => {
 		const editor = vscode.window.activeTextEditor
+		const buttonState = `${library.isLibraryOpen()}:${library.getLibraryUri() !== undefined}`
+		if (buttonState !== lastButtonState) {
+			lastButtonState = buttonState
+			openWritingButton.update(library.isLibraryOpen(), library.getLibraryUri() !== undefined)
+		}
 		const inWriting =
 			library.getLibraryUri() !== undefined &&
 			(library.isLibraryOpen() || (editor !== undefined && library.isInLibrary(editor.document.uri)))
@@ -201,4 +234,39 @@ let activeFocusMode: FocusMode | undefined
 export async function deactivate(): Promise<void> {
 	await activeFocusMode?.shutdown()
 	activeFocusMode = undefined
+}
+
+/**
+ * Writes a shortcut to the writing onto the Desktop, or into the home folder
+ * when there is no Desktop. Double-clicked, it opens VS Code with the writing
+ * ready, so the writer never has to remember how to find it.
+ */
+async function createShortcut(context: vscode.ExtensionContext): Promise<void> {
+	const link = openWritingLink(vscode.env.uriScheme, context.extension.id)
+	const file = shortcutFile(process.platform, link, strings.openWriting.shortcutName)
+	const home = os.homedir()
+	const desktop = path.join(home, "Desktop")
+	let folder = home
+	let where: string = strings.openWriting.homeFolder
+	try {
+		if ((await fs.stat(desktop)).isDirectory()) {
+			folder = desktop
+			where = strings.openWriting.desktop
+		}
+	} catch {
+		// No Desktop: the home folder will do.
+	}
+	try {
+		const target = path.join(folder, file.fileName)
+		await fs.writeFile(target, file.contents, { encoding: "utf8", mode: file.executable ? 0o755 : 0o644 })
+		const reveal = await vscode.window.showInformationMessage(
+			strings.openWriting.shortcutMade(where),
+			strings.buttons.showMe,
+		)
+		if (reveal === strings.buttons.showMe) {
+			await vscode.commands.executeCommand("revealFileInOS", vscode.Uri.file(target))
+		}
+	} catch {
+		void vscode.window.showErrorMessage(strings.openWriting.shortcutFailed)
+	}
 }

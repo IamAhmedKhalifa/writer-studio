@@ -18,6 +18,24 @@
  */
 
 export const strings = {
+	openWriting: {
+		buttonName: "Open my writing",
+		buttonText: "My writing",
+		buttonTooltip: "Open your writing",
+		setUpText: "Set up my writing",
+		setUpTooltip: "Choose where your writing lives",
+		shortcutName: "My Writing",
+		shortcutMade: (where: string) =>
+			process.platform === "darwin"
+				? `\u201cMy Writing\u201d is on your ${where}. Double-click it to open your writing, or drag it to the right-hand end of your Dock, next to the Bin.`
+				: process.platform === "win32"
+					? `\u201cMy Writing\u201d is on your ${where}. Double-click it to open your writing, or right-click it and pin it to Start.`
+					: `\u201cMy Writing\u201d is on your ${where}. Double-click it to open your writing.`,
+		shortcutFailed: "The shortcut could not be made. Please try again.",
+		desktop: "Desktop",
+		homeFolder: "home folder",
+	},
+
 	setup: {
 		welcomeTitle: "Welcome. Where should your writing live?",
 		welcomeDetail:

@@ -20,6 +20,12 @@ version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html
   folder beside the saved file and their links updated; pictures on websites
   stay linked, and the message says which pictures could not be copied. The copy
   is offered on your Desktop so it never turns up in your list as a second piece.
+- **A "My writing" button** at the bottom left of every window where your
+  writing is not open. One click opens it, in a new window if something else is
+  open there, so other work is never closed.
+- **A shortcut to your writing.** **Put a shortcut to my writing on the
+  Desktop** makes one you can double-click, or keep in the Dock (Mac) or Start
+  menu (Windows), to open VS Code with your writing ready.
 - **Copy as Markdown** on the right-click menu, for pasting into GitHub, Notion,
   or any site with a Markdown mode.
 
