@@ -176,6 +176,10 @@ npm run bundle  # build dist/extension.js
 npm run package # build a .vsix
 ```
 
+**Keeping your own copy up to date.** Double-click
+`scripts/Update Writer's Studio.command` in Finder (or run `npm run update-local`).
+It pulls the latest code, builds it, and installs it into VS Code in one go.
+
 Press <kbd>F5</kbd> to launch a development instance. Code Spell Checker is
 declared in `extensionDependencies`, so install it in your own VS Code first or
 activation will fail. Markdown All in One is in `extensionPack` instead: it
