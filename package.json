@@ -26,7 +26,8 @@
   "main": "./dist/extension.js",
   "activationEvents": [
     "onStartupFinished",
-    "onLanguage:markdown"
+    "onLanguage:markdown",
+    "onUri"
   ],
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"
@@ -112,6 +113,11 @@
       {
         "command": "writersStudio.openLibrary",
         "title": "Open my writing",
+        "category": "Writing"
+      },
+      {
+        "command": "writersStudio.createShortcut",
+        "title": "Put a shortcut to my writing on the Desktop",
         "category": "Writing"
       },
       {
@@ -302,6 +308,11 @@
           "command": "writersStudio.restoreNormalLook",
           "when": "view == writersStudio.library",
           "group": "9_settings@3"
+        },
+        {
+          "command": "writersStudio.createShortcut",
+          "when": "view == writersStudio.library",
+          "group": "8_shortcut@1"
         }
       ],
       "view/item/context": [

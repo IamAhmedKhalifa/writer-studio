@@ -27,6 +27,12 @@ configure and nothing to learn beyond three keyboard shortcuts.
 5. **Start writing.** A welcome piece opens and explains the rest. When you are
    done reading, delete it.
 
+**Coming back later.** Whenever your writing is not open, a **My writing**
+button sits at the bottom left of the window; click it. For one click from
+outside VS Code, choose **Put a shortcut to my writing on the Desktop** from the
+menu at the top of My Writing, then double-click the shortcut or drag it into
+your Dock.
+
 That is the whole setup. Your work saves itself a second after you stop typing;
 there is no save button and you cannot lose a draft by closing the window.
 

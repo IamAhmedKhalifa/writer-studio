@@ -18,6 +18,24 @@
  */
 
 export const strings = {
+	openWriting: {
+		buttonName: "Open my writing",
+		buttonText: "My writing",
+		buttonTooltip: "Open your writing",
+		setUpText: "Set up my writing",
+		setUpTooltip: "Choose where your writing lives",
+		shortcutName: "My Writing",
+		shortcutMade: (where: string) =>
+			process.platform === "darwin"
+				? `\u201cMy Writing\u201d is on your ${where}. Double-click it to open your writing, or drag it to the right-hand end of your Dock, next to the Bin.`
+				: process.platform === "win32"
+					? `\u201cMy Writing\u201d is on your ${where}. Double-click it to open your writing, or right-click it and pin it to Start.`
+					: `\u201cMy Writing\u201d is on your ${where}. Double-click it to open your writing.`,
+		shortcutFailed: "The shortcut could not be made. Please try again.",
+		desktop: "Desktop",
+		homeFolder: "home folder",
+	},
+
 	setup: {
 		welcomeTitle: "Welcome. Where should your writing live?",
 		welcomeDetail:
@@ -151,6 +169,8 @@ export const strings = {
 		copiedHtmlAsMarkup:
 			"Copied. Paste this into the HTML view of your website \u2014 in WordPress choose a Custom HTML block, in Ghost an HTML card.",
 		copiedPlain: "Copied as plain text.",
+		formattingRemoved:
+			"Another app on your Mac removed the formatting straight after it was copied, so this will paste as plain words. If you use a clipboard cleaner such as Pure Paste, set it to leave VS Code alone, then copy again.",
 		exported: (name: string) => `Saved as ${name}.`,
 		exportedNeedsInternet: (name: string, places: string) =>
 			`Saved as ${name}. Some pictures in it are kept on ${places}, so this file needs the internet to show them.`,

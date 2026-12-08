@@ -101,3 +101,37 @@ function escapeHtml(text: string): string {
 		.replace(/"/g, "&quot;")
 		.replace(/'/g, "&#39;")
 }
+
+/**
+ * Inline styling for formatted text on the clipboard.
+ *
+ * A web page carries its own stylesheet, but pasted text cannot: Google Docs,
+ * Word and Pages keep only what is written on each tag. Without it a table
+ * arrives with no borders and columns squeezed to their narrowest, and a
+ * quotation looks like any other paragraph. Blog editors such as WordPress and
+ * Beehiiv drop these styles and use their own, so they are unaffected.
+ *
+ * Only tags the renderer itself produces are touched, and any alignment it
+ * already set on a table cell is kept.
+ */
+const PASTE_STYLES: Record<string, string> = {
+	table: "border-collapse: collapse; width: 100%; margin: 1em 0",
+	th: "border: 1px solid #999999; padding: 6px 10px; text-align: left; font-weight: bold; background-color: #f3f3f3",
+	td: "border: 1px solid #999999; padding: 6px 10px; text-align: left",
+	blockquote: "border-left: 3px solid #999999; margin: 1em 0; padding: 0 0 0 1em; color: #444444",
+}
+
+export function stylePastedHtml(html: string): string {
+	return html.replace(/<(table|th|td|blockquote)( style="([^"]*)")?>/g, (_whole, tag: string, _attr, existing?: string) => {
+		const base = PASTE_STYLES[tag]
+		// The renderer writes `text-align:right` for an aligned column. Later
+		// declarations win, so the writer's own alignment goes last.
+		const style = existing ? `${base}; ${existing}` : base
+		return `<${tag} style="${style}">`
+	})
+}
+
+/** The body HTML as it goes onto the clipboard for pasting into a document or website. */
+export function renderForPasting(markdown: string): string {
+	return stylePastedHtml(renderBody(markdown))
+}

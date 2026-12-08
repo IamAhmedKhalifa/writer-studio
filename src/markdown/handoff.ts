@@ -17,8 +17,8 @@ import {
 	rewritePictureLinks,
 } from "./exportFormats"
 import { stripFrontMatter } from "./markdownText"
-import { remoteImageHosts, renderBody, renderPage } from "./render"
-import { copyRichText } from "./richClipboard"
+import { remoteImageHosts, renderForPasting, renderPage } from "./render"
+import { copyRichText, formattingWasRemoved } from "./richClipboard"
 
 /** `a.com`, `a.com and b.com`, `a.com, b.com and c.com`. */
 function listPlaces(places: readonly string[]): string {
@@ -54,14 +54,21 @@ export class Handoff {
 		}
 
 		const markdown = document.getText()
-		const html = renderBody(markdown)
+		const html = renderForPasting(markdown)
 
 		// The rich copy can render the document in a web view. In a folder the
 		// writer has not vouched for, fall straight through to the plain path
 		// rather than rendering its contents at all.
-		const rich = vscode.workspace.isTrusted ? await copyRichText(html, toPlainText(markdown)) : false
+		const plain = toPlainText(markdown)
+		const rich = vscode.workspace.isTrusted ? await copyRichText(html, plain) : false
 		if (rich) {
 			void vscode.window.showInformationMessage(strings.handoff.copiedHtml)
+			// Checked after the message, so the copy never waits on it.
+			void formattingWasRemoved(plain).then((removed) => {
+				if (removed) {
+					void vscode.window.showWarningMessage(strings.handoff.formattingRemoved)
+				}
+			})
 			return
 		}
 

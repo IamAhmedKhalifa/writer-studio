@@ -34,6 +34,15 @@ a documentation problem. Confusion is a bug.
       than replacing it without asking.
 - [ ] The word "workspace" appears nowhere on screen at any point.
 
+## Coming back
+
+- [ ] Quit VS Code, open it on a different folder, and the **My writing** button
+      is at the bottom left. One click opens the writing in a new window, and
+      the other folder stays open.
+- [ ] **Put a shortcut to my writing on the Desktop**, quit VS Code, and
+      double-click the shortcut: VS Code opens with the writing ready.
+- [ ] On a Mac, the shortcut can be dragged into the Dock and works from there.
+
 ## Writing 300 words
 
 - [ ] **New draft** produces an empty page with the cursor ready, named after
