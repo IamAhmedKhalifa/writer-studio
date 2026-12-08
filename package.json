@@ -664,7 +664,8 @@
     "lint": "eslint src test",
     "test": "npm run bundle && npm run compile-tests && vscode-test",
     "check": "npm run typecheck && npm run lint",
-    "package": "vsce package --no-dependencies"
+    "package": "vsce package --no-dependencies",
+    "update-local": "bash \"scripts/Update Writer's Studio.command\""
   },
   "dependencies": {
     "markdown-it": "^14.1.0"
