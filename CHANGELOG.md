@@ -23,6 +23,17 @@ version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - **Copy as Markdown** on the right-click menu, for pasting into GitHub, Notion,
   or any site with a Markdown mode.
 
+### Fixed
+
+- **Tables and quotations pasted into Google Docs, Word and Pages** keep their
+  borders, full width and quotation bar, instead of arriving squeezed and
+  borderless. Blog editors such as WordPress and Beehiiv use their own styling,
+  as before.
+- **Formatting removed by another app.** On a Mac, if a clipboard cleaner such
+  as Pure Paste strips the formatting straight after **Copy for pasting into a
+  website**, you are told, rather than finding out when the paste comes out as
+  plain words.
+
 ### Security
 
 - A Markdown copy only brings along pictures that are ordinary files inside the

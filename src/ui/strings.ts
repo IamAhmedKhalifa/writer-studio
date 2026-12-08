@@ -151,6 +151,8 @@ export const strings = {
 		copiedHtmlAsMarkup:
 			"Copied. Paste this into the HTML view of your website \u2014 in WordPress choose a Custom HTML block, in Ghost an HTML card.",
 		copiedPlain: "Copied as plain text.",
+		formattingRemoved:
+			"Another app on your Mac removed the formatting straight after it was copied, so this will paste as plain words. If you use a clipboard cleaner such as Pure Paste, set it to leave VS Code alone, then copy again.",
 		exported: (name: string) => `Saved as ${name}.`,
 		exportedNeedsInternet: (name: string, places: string) =>
 			`Saved as ${name}. Some pictures in it are kept on ${places}, so this file needs the internet to show them.`,

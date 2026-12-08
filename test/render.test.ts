@@ -70,3 +70,34 @@ describe("render", () => {
 		})
 	})
 })
+
+describe("render for pasting", () => {
+	it("gives tables borders and full width, so word processors do not squeeze them", async () => {
+		const { renderForPasting } = await import("../src/markdown/render")
+		const html = renderForPasting("| A | B |\n| --- | --- |\n| 1 | 2 |\n")
+		assert.match(html, /<table style="border-collapse: collapse; width: 100%/)
+		assert.match(html, /<th style="border: 1px solid/)
+		assert.match(html, /<td style="border: 1px solid/)
+	})
+
+	it("keeps a column's own alignment", async () => {
+		const { renderForPasting } = await import("../src/markdown/render")
+		const html = renderForPasting("| A |\n| ---: |\n| 1 |\n")
+		assert.match(html, /<td style="[^"]*text-align: left; text-align:right">1<\/td>/)
+	})
+
+	it("marks a quotation so it does not look like any other paragraph", async () => {
+		const { renderForPasting } = await import("../src/markdown/render")
+		assert.match(renderForPasting("> Quoted.\n"), /<blockquote style="border-left: 3px solid/)
+	})
+
+	it("leaves the exported web page to its stylesheet", () => {
+		assert.ok(!renderBody("| A |\n| --- |\n| 1 |\n").includes("style="))
+	})
+
+	it("does not let a writer's words smuggle in a style", async () => {
+		const { renderForPasting } = await import("../src/markdown/render")
+		const html = renderForPasting('Text with <table style="x"> in it.')
+		assert.ok(!html.includes('<table style'), html)
+	})
+})

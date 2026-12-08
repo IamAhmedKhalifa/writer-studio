@@ -72,6 +72,68 @@ function copyRichTextOnMac(bodyHtml: string, plainText: string): Promise<boolean
 	})
 }
 
+/**
+ * Reads back what is on the Mac clipboard: whether formatted text is there,
+ * and the plain words alongside it.
+ */
+const MAC_CHECK_SCRIPT = `ObjC.import("AppKit");
+function run() {
+  const board = $.NSPasteboard.generalPasteboard;
+  const types = ObjC.deepUnwrap(board.types) || [];
+  const text = ObjC.unwrap(board.stringForType($("public.utf8-plain-text"))) || "";
+  return JSON.stringify({ html: types.indexOf("public.html") !== -1, text: text });
+}`
+
+/** How long a clipboard cleaner is given to act before the copy is checked. */
+const CHECK_DELAY_MS = 1500
+
+/**
+ * Whether formatted text copied a moment ago is still on the Mac clipboard.
+ *
+ * Clipboard cleaners such as Pure Paste strip formatting from everything that
+ * is copied, a fraction of a second after it lands. The copy itself reports
+ * success, so without this check the writer only finds out when a paste comes
+ * out as plain words, and blames the wrong app.
+ *
+ * Returns false only when our words are still there but the formatting has
+ * gone: if the writer has copied something else in the meantime, nothing can
+ * be said about our copy, and undefined is returned. Elsewhere than on a Mac,
+ * and on any failure, undefined too.
+ */
+export async function formattingWasRemoved(plainText: string): Promise<boolean | undefined> {
+	if (process.platform !== "darwin") {
+		return undefined
+	}
+	await new Promise((resolve) => setTimeout(resolve, CHECK_DELAY_MS))
+	return new Promise((resolve) => {
+		try {
+			execFile(
+				"osascript",
+				["-l", "JavaScript", "-e", MAC_CHECK_SCRIPT],
+				{ timeout: MAC_TIMEOUT_MS, maxBuffer: 64 * 1024 * 1024 },
+				(error, stdout) => {
+					if (error) {
+						resolve(undefined)
+						return
+					}
+					try {
+						const board = JSON.parse(stdout) as { html?: boolean; text?: string }
+						if (board.text?.trim() !== plainText.trim()) {
+							resolve(undefined)
+							return
+						}
+						resolve(board.html !== true)
+					} catch {
+						resolve(undefined)
+					}
+				},
+			)
+		} catch {
+			resolve(undefined)
+		}
+	})
+}
+
 async function copyRichTextThroughWebView(bodyHtml: string): Promise<boolean> {
 	let panel: vscode.WebviewPanel | undefined
 
