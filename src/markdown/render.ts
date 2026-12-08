@@ -121,13 +121,25 @@ const PASTE_STYLES: Record<string, string> = {
 	blockquote: "border-left: 3px solid #999999; margin: 1em 0; padding: 0 0 0 1em; color: #444444",
 }
 
+/**
+ * The same instructions in the older form, as attributes.
+ *
+ * Google Docs, at least when the paste arrives through Firefox, ignored the
+ * styles above and pasted a borderless, squeezed table. Attributes are the
+ * form every word processor and browser has read since the 1990s, so a table
+ * gets both and each app uses whichever it understands.
+ */
+const PASTE_ATTRIBUTES: Record<string, string> = {
+	table: ' border="1" cellpadding="6" cellspacing="0" width="100%"',
+}
+
 export function stylePastedHtml(html: string): string {
 	return html.replace(/<(table|th|td|blockquote)( style="([^"]*)")?>/g, (_whole, tag: string, _attr, existing?: string) => {
 		const base = PASTE_STYLES[tag]
 		// The renderer writes `text-align:right` for an aligned column. Later
 		// declarations win, so the writer's own alignment goes last.
 		const style = existing ? `${base}; ${existing}` : base
-		return `<${tag} style="${style}">`
+		return `<${tag}${PASTE_ATTRIBUTES[tag] ?? ""} style="${style}">`
 	})
 }
 

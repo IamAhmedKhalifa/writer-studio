@@ -75,7 +75,7 @@ describe("render for pasting", () => {
 	it("gives tables borders and full width, so word processors do not squeeze them", async () => {
 		const { renderForPasting } = await import("../src/markdown/render")
 		const html = renderForPasting("| A | B |\n| --- | --- |\n| 1 | 2 |\n")
-		assert.match(html, /<table style="border-collapse: collapse; width: 100%/)
+		assert.match(html, /<table border="1" cellpadding="6" cellspacing="0" width="100%" style="border-collapse: collapse; width: 100%/)
 		assert.match(html, /<th style="border: 1px solid/)
 		assert.match(html, /<td style="border: 1px solid/)
 	})
